@@ -69,7 +69,7 @@ export function buildMenuTree(excludeLogin = true): MenuL1Node[] {
   return l1List;
 }
 
-export const MENU_TREE: MenuL1Node[] = buildMenuTree(false);
+export const MENU_TREE: MenuL1Node[] = buildMenuTree(true);
 
 export const FEATURE_BY_ID: Map<string, FeatureItem> = new Map(
   FEATURES.map((f) => [f.id, f])

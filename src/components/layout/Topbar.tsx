@@ -89,7 +89,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             className="hidden md:flex items-center gap-2 h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-xs text-slate-500 transition-colors"
           >
             <Search className="w-3.5 h-3.5 text-slate-400" />
-            <span>快速跳转 467 项功能...</span>
+            <span>快速跳转功能菜单...</span>
             <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-200 rounded text-slate-500">
               ⌘K
             </kbd>
@@ -189,19 +189,9 @@ export const Topbar: React.FC<TopbarProps> = ({
                 <button
                   onClick={() => {
                     setShowUserMenu(false);
-                    onOpenLoginPreview();
-                  }}
-                  className="w-full mt-1 flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100 text-left"
-                >
-                  <Shield className="w-3.5 h-3.5 text-sky-600" />
-                  <span>查看登录认证页面 (#67)</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setShowUserMenu(false);
                     logout();
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-rose-600 hover:bg-rose-50 text-left"
+                  className="w-full mt-1 flex items-center gap-2 px-2.5 py-2 rounded-lg text-rose-600 hover:bg-rose-50 text-left"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>安全退出登录</span>

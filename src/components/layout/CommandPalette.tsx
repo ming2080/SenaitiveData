@@ -22,10 +22,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
   }, [open]);
 
   const results = useMemo(() => {
+    const menuFeatures = FEATURES.filter((f) => f.seq !== 67);
     const q = query.trim().toLowerCase();
-    if (!q) return FEATURES.slice(0, 30);
+    if (!q) return menuFeatures.slice(0, 30);
     const numQ = q.startsWith('#') ? q.slice(1) : q;
-    return FEATURES.filter(
+    return menuFeatures.filter(
       (f) =>
         String(f.seq) === numQ ||
         f.l1.toLowerCase().includes(q) ||
@@ -127,7 +128,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         </div>
 
         <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-          <span>覆盖功能清单全部 467 项（38 一级 / 387 二级 / 117 三级）</span>
+          <span>覆盖管理后台全部 466 项业务菜单（37 一级 / 386 二级 / 116 三级）</span>
           <span className="font-mono">↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
         </div>
       </div>

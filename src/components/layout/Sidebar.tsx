@@ -406,7 +406,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>旁路探针在线 · 99.8%</span>
           </div>
-          <span className="font-mono text-[10px] text-slate-500">467 功能点</span>
+          <span className="font-mono text-[10px] text-slate-500">466 菜单项</span>
         </div>
       </aside>
     </>
