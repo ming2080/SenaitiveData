@@ -47,7 +47,40 @@ const PlatformWorkspace: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
-  const [showLoginPreview, setShowLoginPreview] = useState(false);
+  const [isLoginRoute, setIsLoginRoute] = useState<boolean>(
+    () => window.location.pathname === '/login'
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsLoginRoute(window.location.pathname === '/login');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated && window.location.pathname !== '/login') {
+      window.history.replaceState(null, '', '/login');
+      setIsLoginRoute(true);
+    } else if (isAuthenticated && !isLoginRoute && window.location.pathname === '/login') {
+      window.history.replaceState(null, '', '/');
+    }
+  }, [isAuthenticated, isLoginRoute]);
+
+  const navigateToLogin = () => {
+    if (window.location.pathname !== '/login') {
+      window.history.pushState(null, '', '/login');
+    }
+    setIsLoginRoute(true);
+  };
+
+  const navigateToWorkspace = () => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
+    }
+    setIsLoginRoute(false);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -62,7 +95,7 @@ const PlatformWorkspace: React.FC = () => {
 
   const handleSelectFeature = (f: FeatureItem) => {
     if (f.seq === 67) {
-      setShowLoginPreview(true);
+      navigateToLogin();
       return;
     }
     setActiveFeature(f);
@@ -72,8 +105,8 @@ const PlatformWorkspace: React.FC = () => {
     });
   };
 
-  if (!isAuthenticated || showLoginPreview) {
-    return <LoginPage onSuccess={() => setShowLoginPreview(false)} />;
+  if (!isAuthenticated || isLoginRoute) {
+    return <LoginPage onSuccess={navigateToWorkspace} />;
   }
 
   const renderPage = () => {
@@ -142,7 +175,7 @@ const PlatformWorkspace: React.FC = () => {
           onToggleCollapse={() => setCollapsed((c) => !c)}
           collapsed={collapsed}
           onOpenMobile={() => setMobileOpen(true)}
-          onOpenLoginPreview={() => setShowLoginPreview(true)}
+          onOpenLoginPreview={navigateToLogin}
         />
 
         {/* Quick Multi-Tab Workspace Bar */}

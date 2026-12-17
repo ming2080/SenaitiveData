@@ -826,7 +826,7 @@ export const usePlatform = () => {
 
 export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return localStorage.getItem('sdp_auth') !== 'logged_out';
+    return localStorage.getItem('sdp_auth') === 'logged_in';
   });
   const [currentUser, setCurrentUser] = useState({
     name: '张伟',
@@ -874,13 +874,18 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const login = (account: string) => {
     localStorage.setItem('sdp_auth', 'logged_in');
+    const isAuditor = account === 'auditor';
+    const isOwner = account === 'data_owner';
     setCurrentUser({
-      name: account === 'auditor' ? '赵敏' : '张伟',
+      name: isAuditor ? '赵敏' : isOwner ? '李明' : '张伟',
       account,
-      dept: account === 'auditor' ? '内审合规部' : '数据安全管理部',
+      dept: isAuditor ? '内审合规部' : isOwner ? '财务结算中心' : '数据安全管理部',
     });
+    setCurrentRole(
+      isAuditor ? '审计员' : isOwner ? '数据Owner' : '数据安全管理员'
+    );
     setIsAuthenticated(true);
-    recordAudit('登录认证', '账号登录认证', `账号 ${account} 通过验证码校验`, '成功');
+    recordAudit('登录认证', '统一身份认证登录', `账号 ${account} 完成校验进入平台`, '成功');
   };
 
   const logout = () => {
